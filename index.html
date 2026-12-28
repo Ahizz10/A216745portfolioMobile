@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmad Izzwan · Level Up | Mobile Programming</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #087539;
+      --ink: #123929;
+      --line: #dbe9df;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 94px;
+    }
+
+    body {
+      margin: 0;
+      background: #f9fdf7;
+      color: var(--ink);
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f9fdf7f7;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav,
+    main,
+    footer {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    nav,
+    nav div,
+    .brand,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav {
+      min-height: 76px;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover,
+    nav a.active {
+      color: var(--green);
+    }
+
+    .brand {
+      font-size: 22px;
+      letter-spacing: -1px;
+      gap: 10px;
+      font-weight: 900;
+    }
+
+    .brand b {
+      background: var(--green);
+      color: white;
+      border-radius: 12px;
+      width: 38px;
+      text-align: center;
+      line-height: 38px;
+    }
+
+    section {
+      padding: 62px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #home,
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    #home {
+      padding: 76px 0;
+    }
+
+    small,
+    .label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      margin: 12px 0 20px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.5vw, 88px);
+      font-weight: 900;
+    }
+
+    em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    h2 {
+      font-size: clamp(34px, 4vw, 50px);
+    }
+
+    h3 {
+      font-size: 25px;
+    }
+
+    p {
+      color: #405c50;
+      max-width: 70ch;
+    }
+
+    .row {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      font: 750 15px system-ui;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 4px #09512d;
+      cursor: pointer;
+    }
+
+    .btn:hover,
+    button:hover {
+      color: white;
+      filter: brightness(0.92);
+    }
+
+    .secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px var(--line);
+    }
+
+    .secondary:hover {
+      color: var(--ink);
+    }
+
+    .meta {
+      font-size: 14px;
+      margin: 22px 0 28px;
+    }
+
+    .board {
+      background: #d8f7cf radial-gradient(#96d8a5 1px, transparent 1.3px) 0 0 / 18px 18px;
+      border-radius: 36px;
+      padding: 32px 8%;
+      text-align: center;
+    }
+
+    .panel,
+    article {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+    }
+
+    .panel {
+      box-shadow: 0 7px #123929;
+      border: 2px solid var(--ink);
+      max-width: 340px;
+      margin: auto;
+    }
+
+    .panel .row {
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    progress {
+      transition: all 0.25s;
+      width: 100%;
+      accent-color: var(--green);
+      height: 18px;
+    }
+
+    svg {
+      width: 100%;
+      display: block;
+      max-height: 250px;
+    }
+
+    .panel button {
+      width: 100%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: 20px;
+    }
+
+    article {
+      margin-top: 12px;
+      min-width: 0;
+    }
+
+    article p {
+      font-size: 15px;
+    }
+
+    aside {
+      background: #f0f8ef;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+
+    aside strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    iframe {
+      display: block;
+      border: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      background: #222;
+    }
+
+    .media a,
+    .resources a {
+      display: inline-block;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin: 8px 12px 8px 0;
+      font-weight: 650;
+    }
+
+    .pending {
+      color: #50665a;
+      font-size: 14px;
+    }
+
+    .tag {
+      padding: 8px 15px;
+      background: #d8f7cf;
+      border-radius: 30px;
+      font-weight: 650;
+    }
+
+    #reflection {
+      background: var(--ink);
+      color: white;
+      border-radius: 26px;
+      padding: 5%;
+      margin-top: 50px;
+    }
+
+    #reflection p {
+      color: #effff0;
+      font-size: 19px;
+    }
+
+    footer {
+      padding: 32px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      nav {
+        display: block;
+        padding: 8px 0;
+      }
+
+      nav div {
+        gap: 6px 14px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+
+      html {
+        scroll-padding-top: 130px;
+      }
+
+      #home,
+      .split {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      #home,
+      section {
+        padding: 36px 0;
+      }
+
+      .board {
+        padding: 22px 5%;
+      }
+
+      article,
+      .panel {
+        padding: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="#home"><b>↗</b>Level Up</a>
+      <div>
+        <a href="#home">Home</a>
+        <a href="#labs">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <div>
+        <small>SDG 4 &nbsp; / &nbsp; Quality Education</small>
+        <h1>Level Up<em>.</em><br><em>One goal</em><br>at a time.</h1>
+        <p>Hi, I’m <strong>Ahmad Izzwan Bin Jaafar</strong>. This is my Mobile Programming e-Portfolio. I’m building Level Up to help learners turn a big subject into a daily study habit they can keep.</p>
+        <p class="meta">A216745 &nbsp; · &nbsp; Instructor <strong>Dr Norizal</strong><span id="programme"></span></p>
+        <div class="row">
+          <a class="btn" href="#projects">Explore projects ↓</a>
+          <a class="btn secondary" href="#labs">View labs</a>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="panel">
+          <div class="row"><strong>Daily practice</strong><small>Demo</small></div>
+          <progress max="3" value="0" aria-label="Lessons completed"></progress>
+          <div aria-live="polite" id="status"></div>
+          <svg viewBox="0 0 270 245" role="img" aria-label="A winding path of three study goals leading to a gold trophy">
+            <path d="M90 206C-20 110 300 190 168 76L129 39" stroke="#d4e6d9" stroke-width="14" stroke-dasharray="5 6" fill="none"/>
+            <g fill="#ffd04b" stroke="#123929" stroke-width="3" stroke-linejoin="round">
+              <path d="M111 14H95Q96 36 119 34M145 14H161Q160 36 137 34M109 7H147Q147 36 132 39V46H143V53H113V46H124V39Q109 36 109 7Z"/>
+              <path d="M45 52l4 12 12 4-12 4-4 12-4-12-12-4 12-4ZM222 174l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/>
+            </g>
+            <g id="nodes" text-anchor="middle" font-size="25" font-weight="900" fill="white"></g>
+          </svg>
+          <button id="next">Complete lesson 1</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="labs">
+      <small>01 / Coursework</small>
+      <h2>Programming labs</h2>
+      <div class="grid" id="cards"></div>
+    </section>
+
+    <section id="projects">
+      <small>02 / Level Up</small>
+      <h2>Making progress visible</h2>
+      <p>Quality education matters to me because learners studying independently deserve a clear way to see how far they’ve come, even when they only have a few minutes each day.</p>
+      <article class="split">
+        <div>
+          <small>Project 1 · Navigation &amp; core features</small>
+          <h3>Level Up — Daily study goals</h3>
+          <p>Many learners struggle to study consistently because they can’t break large subjects into manageable goals or see their progress. Without clear milestones, it’s easy to put off the next session.</p>
+          <p>Level Up lets learners choose a daily study time, set a goal and track each completed step along a learning path.</p>
+          <aside>
+            <strong>Reflection</strong>When I move from the profile form to the path, I want the learner’s goal to travel with them. Keeping the profile in a shared ViewModel gives the screens one place to read it from.
+          </aside>
+        </div>
+        <div class="media" id="project1"></div>
+      </article>
+      <article aria-label="Project 2" style="min-height:140px">
+        <small>Project 2</small>
+        <div id="project2" class="media"></div>
+      </article>
+    </section>
+
+    <section id="reflection">
+      <h2>Learning journey</h2>
+      <p>Lab 1 made me think about what a learner should see after entering a goal. A winding path shows the next step, but it only becomes useful when each tap changes what the learner sees. In Project 1, that connection between screens is central to Level Up. The Room lab made me ask whether the app would remember where a learner stopped.</p>
+    </section>
+
+    <section id="skills">
+      <small>03 / Toolkit</small>
+      <h2>Skills &amp; technologies</h2>
+      <div class="row">
+        <span class="tag">Kotlin</span>
+        <span class="tag">Jetpack Compose</span>
+        <span class="tag">Material 3</span>
+        <span class="tag">ViewModel</span>
+        <span class="tag">Android Studio</span>
+      </div>
+    </section>
+
+    <section id="resources" class="resources">
+      <small>04 / References</small>
+      <h2>Resources &amp; credits</h2>
+      <a href="https://developer.android.com/develop/ui/compose">Jetpack Compose ↗</a>
+      <a href="https://developer.android.com/topic/libraries/architecture/viewmodel">ViewModel ↗</a>
+      <a href="https://m3.material.io/">Material Design ↗</a>
+      <a href="https://sdgs.un.org/goals/goal4">UN Goal 4 ↗</a>
+      <p>Level Up takes inspiration from Duolingo’s short practice sessions. The interactive path above is a web demo of the idea. I used ChatGPT to help write the portfolio code and draft the reflections.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Ahmad Izzwan Bin Jaafar · A216745 &nbsp; <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script>
+    // EDIT HERE. Paste YouTube links or 11-character IDs, and full GitHub URLs.
+    // Check the first project video against the original link before submitting.
+    const programme = "";
+    const labVideos = ["i_pev83xLrg", "rUhYB0g_mOI", "QbdofdupP6k", "po8iXnHfZTM", "Se9G2Va1fjE"];
+    const projectVideos = ["_pf6IOL3lHo", ""];
+    const github = ["", ""];
+
+    // Update these draft reflections to match your completed work.
+    const labs = [
+      ["User interface", "A profile form, a learning path and a summary screen built with Jetpack Compose.", "I used a zigzag layout to make the next lesson stand out. The Edit button gives learners a way to correct their goal without starting over."],
+      ["Interaction", "Handle text input and update the interface as the learner sets a daily goal.", "An empty goal is a useful test case. I’d place the error beside the goal field so the learner can correct it without losing their name or study time."],
+      ["Material Design", "Use Material Design colours, typography and buttons to distinguish lesson states.", "A learner should be able to spot the next lesson at a glance. I’d pair colour with distinct symbols so that locked and completed steps stay easy to tell apart."],
+      ["Navigation", "Connect the profile, learning path and summary so a learner can review and edit a goal.", "I’d test the return trip from the summary as carefully as the first visit. Going back should preserve the learner’s choices."],
+      ["Room database", "Use Room to save study records locally and retrieve them when the learner returns.", "I want to reopen the app and find the last completed step. Testing after a restart would help me check whether the app actually saved the session."]
+    ];
+
+    const get = id => document.getElementById(id);
+    if (programme) get('programme').textContent = ' · ' + programme;
+
+    function media(box, value, title, repo) {
+      const id = value.trim().match(/(?:^|youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})(?:$|[?&#])/);
+      if (id) {
+        const frame = document.createElement('iframe');
+        frame.title = title + ' video';
+        frame.loading = 'lazy';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = 'https://www.youtube.com/embed/' + id[1];
+        box.append(frame);
+
+        const link = document.createElement('a');
+        link.href = 'https://youtu.be/' + id[1];
+        link.textContent = 'Watch on YouTube ↗';
+        box.append(link);
+      } else {
+        box.innerHTML = '<p class="pending">Video pending</p>';
+      }
+
+      if (repo !== undefined) {
+        if (/^https:\/\/github\.com\//i.test(repo)) {
+          const a = document.createElement('a');
+          a.href = repo;
+          a.textContent = 'View on GitHub ↗';
+          box.append(a);
+        }
+      }
+    }
+
+    labs.forEach(([title, desc, note], i) => {
+      const card = document.createElement('article');
+      card.innerHTML = '<small>Lab 0' + (i + 1) + '</small><h3>' + title + '</h3><p>' + desc + '</p><div class="media"></div><aside><strong>Reflection</strong>' + note + '</aside>';
+      media(card.querySelector('.media'), labVideos[i], title);
+      get('cards').append(card);
+    });
+
+    projectVideos.forEach((v, i) => (v || github[i]) && media(get('project' + (i + 1)), v, 'Project ' + (i + 1), github[i]));
+
+    let count = 0;
+    function draw() {
+      document.querySelector('progress').value = count;
+      get('status').textContent = count === 3 ? 'Daily goal reached!' : count + ' of 3 lessons complete';
+      get('next').textContent = count === 3 ? 'Try again' : 'Complete lesson ' + (count + 1);
+      if (count && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        get('status').animate([{ transform: 'scale(.93)' }, { transform: 'scale(1)' }], 300);
+      }
+      get('nodes').innerHTML = [[90, 203], [185, 139], [142, 88]].map(([x, y], i) =>
+        '<g transform="translate(' + x + ' ' + y + ')"><ellipse cy="6" rx="32" ry="26" fill="#163d2b"/><ellipse rx="32" ry="26" stroke="#163d2b" stroke-width="3" fill="' + (i < count ? '#126347' : i === count ? '#12833e' : '#60766a') + '"/><text y="8">' + (i < count ? '✓' : i + 1) + '</text></g>'
+      ).join('');
+    }
+    get('next').onclick = () => {
+      count = (count + 1) % 4;
+      draw();
+    };
+    draw();
+
+    function highlight() {
+      const links = [...document.querySelectorAll('nav div a')];
+      let current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 145).pop() || links[0];
+      if (innerHeight + scrollY >= document.body.scrollHeight - 2) current = links.at(-1);
+      links.forEach(a => a.classList.toggle('active', a === current));
+    }
+    addEventListener('scroll', highlight);
+    highlight();
+  </script>
+</body>
+</html>
